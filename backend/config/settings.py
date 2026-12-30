@@ -76,6 +76,12 @@ if USE_SQLITE:
         }
     }
 else:
+    mysql_options = {
+        "charset": "utf8mb4",
+    }
+    if os.getenv("DB_SSL", "False").lower() == "true":
+        mysql_options["ssl"] = {"fake_flag_to_enable_tls": True}
+
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -84,9 +90,7 @@ else:
             "PASSWORD": os.getenv("DB_PASSWORD", ""),
             "HOST": os.getenv("DB_HOST", "127.0.0.1"),
             "PORT": os.getenv("DB_PORT", "3306"),
-            "OPTIONS": {
-                "charset": "utf8mb4",
-            },
+            "OPTIONS": mysql_options,
         }
     }
 
