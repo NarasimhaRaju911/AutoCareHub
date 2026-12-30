@@ -1,0 +1,26 @@
+# Secrets & Environment
+.env
+backend/.env
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+backend/db.sqlite3
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+
+# Node / React / Vite
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# Logs & OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
